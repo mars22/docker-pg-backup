@@ -5,7 +5,7 @@ on:
     workflows:
       - build-latest
     branches:
-      - master
+      - main
     types:
       - completed
 jobs:
@@ -76,7 +76,7 @@ jobs:
       github.actor != 'dependabot[bot]' &&
       !(
         contains(github.event.pull_request.title, '[skip-release]') ||
-        contains(github.event.comment.body, '/skiprelease') 
+        contains(github.event.comment.body, '/skiprelease')
       ) &&  github.event.workflow_run.conclusion == 'success'
     needs: [ deploy-image ]
     strategy:

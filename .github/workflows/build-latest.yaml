@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches:
-      - master
+      - main
     paths:
       - 'Dockerfile'
       - 'scripts/**'
@@ -11,7 +11,7 @@ on:
       - '.github/workflows/**'
   push:
     branches:
-      - master
+      - main
 jobs:
   build-backup-image:
     if: |
@@ -124,4 +124,4 @@ jobs:
             type=ref,event=branch
             type=ref,event=pr
 
-      
+
