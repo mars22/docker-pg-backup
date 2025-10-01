@@ -6,6 +6,6 @@ CREATE TABLE restore_test (
 
 
 INSERT INTO restore_test (name, type) VALUES (
-    'kartoza','Company'
+    'mars22','User'
 );
 

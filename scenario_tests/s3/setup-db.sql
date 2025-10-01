@@ -6,6 +6,6 @@ CREATE TABLE IF NOT EXISTS restore_test (
 
 
 INSERT INTO restore_test (name, type) VALUES (
-    'kartoza','Company'
+    'mars22','User'
 ) ON CONFLICT (id) DO NOTHING ;
 

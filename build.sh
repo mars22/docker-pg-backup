@@ -5,7 +5,7 @@ if [[ ! -f .env ]]; then
     cp .example.env .env
 fi
 
-docker pull kartoza/postgis:$POSTGRES_MAJOR_VERSION-$POSTGIS_MAJOR_VERSION.${POSTGIS_MINOR_RELEASE}
+docker pull postgres:${POSTGRES_MAJOR_VERSION}
 
 if [[ $(dpkg -l | grep "docker-compose") > /dev/null ]];then
 

@@ -1,14 +1,10 @@
 ##############################################################################
 # Production Stage                                                           #
 ##############################################################################
-ARG POSTGRES_MAJOR_VERSION=17
-ARG POSTGIS_MAJOR_VERSION=3
-ARG POSTGIS_MINOR_RELEASE=5
+ARG POSTGRES_MAJOR_VERSION=18
 
-FROM kartoza/postgis:$POSTGRES_MAJOR_VERSION-$POSTGIS_MAJOR_VERSION.${POSTGIS_MINOR_RELEASE} AS postgis-backup-production
+FROM postgres:${POSTGRES_MAJOR_VERSION} AS postgis-backup-production
 ARG POSTGRES_MAJOR_VERSION
-ARG POSTGIS_MAJOR_VERSION
-ARG POSTGIS_MINOR_RELEASE
 
 RUN apt-get -y update; apt-get -y --no-install-recommends install  cron python3-pip vim  gettext \
     && apt-get -y --purge autoremove && apt-get clean \

@@ -1,18 +1,16 @@
 # Used solely for docker-compose build
 services:
   postgis-backup-prod:
-    image: kartoza/pg-backup:$POSTGRES_MAJOR_VERSION-$POSTGIS_MAJOR_VERSION.${POSTGIS_MINOR_RELEASE}
+    image: mars22/pg-backup:${POSTGRES_MAJOR_VERSION}
     build:
       context: .
       # Use yaml anchor for reusability
       args: &build-args-anchor
         POSTGRES_MAJOR_VERSION: ${POSTGRES_MAJOR_VERSION}
-        POSTGIS_MAJOR_VERSION: ${POSTGIS_MAJOR_VERSION}
-        POSTGIS_MINOR_RELEASE: ${POSTGIS_MINOR_RELEASE}
       target: postgis-backup-production
 
   postgis-backup-test:
-    image: kartoza/pg-backup:manual-build
+    image: mars22/pg-backup:manual-build
     build:
       context: .
       args:

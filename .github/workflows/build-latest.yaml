@@ -24,11 +24,7 @@ jobs:
     strategy:
       matrix:
         postgresMajorVersion:
-          - 17
-        postgisMajorVersion:
-          - 3
-        postgisMinorRelease:
-          - 5
+          - 18
     steps:
       - uses: actions/checkout@v5
       - name: Set up QEMU
@@ -43,12 +39,10 @@ jobs:
           file: Dockerfile
           push: false
           load: true
-          tags: kartoza/pg-backup:manual-build
+          tags: mars22/pg-backup:manual-build
           outputs: type=docker,dest=/tmp/pg-backup.tar
           build-args: |
             POSTGRES_MAJOR_VERSION=${{ matrix.postgresMajorVersion }}
-            POSTGIS_MAJOR_VERSION=${{ matrix.postgisMajorVersion }}
-            POSTGIS_MINOR_VERSION=${{ matrix.postgisMinorRelease }}
           cache-from: |
             type=gha,scope=test
             type=gha,scope=prod
@@ -58,7 +52,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kartoza-pg-backup
+          name: mars22-pg-backup
           path: /tmp/pg-backup.tar
 
   run-scenario-tests:
@@ -80,7 +74,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v5
         with:
-          name: kartoza-pg-backup
+          name: mars22-pg-backup
           path: /tmp
       - name: Load image
         run: |
@@ -96,8 +90,8 @@ jobs:
 
   push-internal-pr-images:
     if: |
-      github.event_name == 'pull_request' && 
-      github.event.pull_request.base.repo.url == github.event.pull_request.head.repo.url && 
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.base.repo.url == github.event.pull_request.head.repo.url &&
       github.actor != 'dependabot[bot]'  &&
       !(
         contains(github.event.pull_request.title, '[skip-release]') ||
@@ -110,7 +104,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v5
         with:
-          name: kartoza-pg-backup
+          name: mars22-pg-backup
           path: /tmp
       - name: Load image
         run: |
